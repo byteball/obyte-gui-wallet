@@ -38,6 +38,10 @@
     		</div>
     </div>
 	
+	<div ng-if="arrFeedWarnings.length" class="row columns m10b">
+		<div class="has-error size-12" ng-repeat="warning in arrFeedWarnings">{{warning}}</div>
+	</div>
+
 	<div ng-if="error" class="row columns">
 		<span class="has-error size-12">
 			{{error}}

@@ -809,6 +809,10 @@ angular.module('copayApp.controllers').controller('correspondentDeviceController
 						walletDefinedByAddresses.validateAddressDefinition(arrDefinition, cb);
 					});
 				}
+				$scope.arrFeedWarnings = [];
+				for (let destinationAddress in objMultiPaymentRequest.definitions)
+					$scope.arrFeedWarnings = $scope.arrFeedWarnings.concat(getOracleFeedWarnings(objMultiPaymentRequest.definitions[destinationAddress].definition));
+				$scope.arrFeedWarnings = lodash.uniq($scope.arrFeedWarnings);
 				arrAllMemberAddresses = lodash.uniq(arrAllMemberAddresses);
 				if (arrAllMemberAddresses.length === 0)
 					throw Error("no member addresses in " + paymentJson);
@@ -992,6 +996,52 @@ angular.module('copayApp.controllers').controller('correspondentDeviceController
 				$modalInstance.dismiss('cancel');
 			};
 		};
+		
+		// checks feed names and values of known oracles against the same filters as valid-feed-name and valid-feed-value
+		function getOracleFeedWarnings(arrDefinition){
+			var arrWarnings = [];
+			function matchesFilters(arrFilters, value){
+				if (!arrFilters)
+					return true;
+				return arrFilters.some(function(filter){
+					return new RegExp(filter).test(value);
+				});
+			}
+			function parse(arrSubdefinition){
+				var op = arrSubdefinition[0];
+				switch(op){
+					case 'in data feed':
+						var args = arrSubdefinition[1];
+						var arrOracleAddresses = args[0];
+						var feed_name = args[1];
+						var feed_value = args[3];
+						arrOracleAddresses.forEach(function(oracle_address){
+							var oracle = configService.oracles[oracle_address];
+							if (!oracle)
+								return;
+							if (!matchesFilters(oracle.feednames_filter, feed_name))
+								arrWarnings.push(gettext('Feed name') + ' "' + feed_name + '" ' + gettext('does not look like a valid feed name of oracle') + ' ' + oracle.name);
+							if (!matchesFilters(oracle.feedvalues_filter, feed_value))
+								arrWarnings.push(gettext('Feed value') + ' "' + feed_value + '" ' + gettext('does not look like a valid feed value of oracle') + ' ' + oracle.name);
+						});
+						break;
+					case 'or':
+					case 'and':
+						arrSubdefinition[1].forEach(parse);
+						break;
+					case 'r of set':
+						arrSubdefinition[1].set.forEach(parse);
+						break;
+					case 'weighted and':
+						arrSubdefinition[1].set.forEach(function(arg){
+							parse(arg.value);
+						});
+						break;
+				}
+			}
+			parse(arrDefinition);
+			return arrWarnings;
+		}
 		
 		function extractAddressesFromDefinition(arrDefinition){
 			var assocAddresses = {};
