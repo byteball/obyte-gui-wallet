@@ -1025,6 +1025,9 @@ angular.module('copayApp.controllers').controller('correspondentDeviceController
 								arrWarnings.push(gettext('Feed value') + ' "' + feed_value + '" ' + gettext('does not look like a valid feed value of oracle') + ' ' + oracle.name);
 						});
 						break;
+					case 'not':
+						parse(arrSubdefinition[1]);
+						break;
 					case 'or':
 					case 'and':
 						arrSubdefinition[1].forEach(parse);
