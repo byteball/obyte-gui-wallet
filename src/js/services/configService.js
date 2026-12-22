@@ -34,7 +34,7 @@ angular.module('copayApp.services').factory('configService', function(storageSer
 				feedvalue_placeholder: "e.g. 1234.56",
 				instructions_url: "https://wiki.obyte.org/Oracle#Using_the_crypto-exchange-rates_oracle_in_a_smart_contract",
 				feednames_filter: ["^[\\dA-Z]+_[\\dA-Z]+$"],
-				feedvalues_filter: ["^[\\d\\.]+$"]
+				feedvalues_filter: ["^\\d+(\\.\\d+)?$"]
 			},
 			"E2U77O5AO5UPNSKKQEDKFGKNYWQ5467H" : {
 				name: "Precious metal exchange rates oracle",
@@ -42,7 +42,7 @@ angular.module('copayApp.services').factory('configService', function(storageSer
 				feedvalue_placeholder: "e.g. 1234.56",
 				instructions_url: "https://medium.com/obyte/profit-from-gold-and-silver-without-holding-the-physical-metal-or-buying-financial-funds-3a2fd0feaa10",
 				feednames_filter: ["^[\\dA-Z]+_[\\dA-Z]+$"],
-				feedvalues_filter: ["^[\\d\\.]+$"]
+				feedvalues_filter: ["^\\d+(\\.\\d+)?$"]
 			},
 			"OPNUXBRSSQQGHKQNEPD2GLWQYEUY5XLD" : {
 				name: "Timestamp oracle",
@@ -70,7 +70,7 @@ angular.module('copayApp.services').factory('configService', function(storageSer
 				feedvalue_placeholder: "e.g. 1234.56",
 				instructions_url: "https://wiki.obyte.org/Oracle#Using_the_crypto-exchange-rates_oracle_in_a_smart_contract",
 				feednames_filter: ["^[\\dA-Z]+_[\\dA-Z]+$"],
-				feedvalues_filter: ["^[\\d\\.]+$"]
+				feedvalues_filter: ["^\\d+(\\.\\d+)?$"]
 			},
 			"DXYWHSZ72ZDNDZ7WYZXKWBBH425C6WZN" : {
 				name: "Precious metal exchange rates oracle",
@@ -78,7 +78,7 @@ angular.module('copayApp.services').factory('configService', function(storageSer
 				feedvalue_placeholder: "e.g. 1234.56",
 				instructions_url: "https://medium.com/obyte/profit-from-gold-and-silver-without-holding-the-physical-metal-or-buying-financial-funds-3a2fd0feaa10",
 				feednames_filter: ["^[\\dA-Z]+_[\\dA-Z]+$"],
-				feedvalues_filter: ["^[\\d\\.]+$"]
+				feedvalues_filter: ["^\\d+(\\.\\d+)?$"]
 			},
 			"GFK3RDAPQLLNCMQEVGGD2KCPZTLSG3HN" : {
 				name: "Flight delay oracle",
