@@ -898,7 +898,7 @@ angular.module('copayApp.controllers').controller('correspondentDeviceController
 					walletDefinedByAddresses.handleNewSharedAddress({address: shared_address, definition: arrDefinition, signers: signers}, {
 						ifOk: cb,
 						ifError: function(err){
-							throw Error('failed to create shared address '+shared_address+': '+err);
+							cb('failed to create shared address '+shared_address+': '+err);
 						}
 					});
 				});
@@ -944,7 +944,15 @@ angular.module('copayApp.controllers').controller('correspondentDeviceController
 							});
 						})();
 					}
-					async.series(arrFuncs, function(){
+					async.series(arrFuncs, function(err){
+						if (err){ // the shared address was refused, don't pay to it
+							console.log(err);
+							$scope.error = err; // shown in the modal, which stays open with the pay button disabled
+							$timeout(function(){
+								$scope.$apply();
+							});
+							return;
+						}
 						// shared addresses inserted, now pay
 						var assocOutputsByAsset = {};
 						objMultiPaymentRequest.payments.forEach(function(objPayment){
